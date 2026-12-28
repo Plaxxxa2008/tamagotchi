@@ -15,5 +15,6 @@ venv/
 state.json
 *.state.json
 
-# OpenCode local data
-.opencode/
+# OpenCode local data (навыки из .opencode/skills отслеживаются в Git)
+.opencode/*
+!.opencode/skills/
