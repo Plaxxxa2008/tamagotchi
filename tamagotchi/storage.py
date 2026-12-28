@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from tamagotchi.model import Pet, create_pet
+from tamagotchi.model import Pet, clamp, create_pet
 
 
 def save_state(pet: Pet, path: str | Path) -> None:
@@ -27,7 +27,8 @@ def load_state(path: str | Path) -> Pet:
     """Загрузить состояние питомца из JSON-файла.
 
     Если файл отсутствует, повреждён или содержит невалидные данные,
-    возвращается новый питомец (FR-1.4).
+    возвращается новый питомец (FR-1.4). Значения характеристик
+    ограничиваются диапазоном [0, 100] через clamp (FR-2.3).
     """
     target = Path(path)
     try:
@@ -41,10 +42,10 @@ def load_state(path: str | Path) -> Pet:
     try:
         return Pet(
             name=str(raw["name"]),
-            hunger=int(raw["hunger"]),
-            happiness=int(raw["happiness"]),
-            energy=int(raw["energy"]),
-            health=int(raw["health"]),
+            hunger=clamp(int(raw["hunger"])),
+            happiness=clamp(int(raw["happiness"])),
+            energy=clamp(int(raw["energy"])),
+            health=clamp(int(raw["health"])),
             age=int(raw["age"]),
             status=str(raw["status"]),
         )

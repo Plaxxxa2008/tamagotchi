@@ -1,5 +1,7 @@
 """Тесты сохранения и загрузки состояния (storage)."""
 
+import json
+
 from tamagotchi.model import create_pet
 from tamagotchi.storage import load_state, save_state
 
@@ -44,3 +46,29 @@ def test_load_invalid_schema_creates_new_pet_fr_1_4(tmp_path):
     path.write_text('{"name": "Кот"}', encoding="utf-8")
     pet = load_state(path)
     assert pet == create_pet()
+
+
+def test_load_state_stats_in_bounds_fr_2_3(tmp_path):
+    """FR-2.3: значения характеристик всегда ограничены диапазоном [0, 100]."""
+    path = tmp_path / "state.json"
+    path.write_text(
+        json.dumps(
+            {
+                "name": "Питомец",
+                "hunger": 150,
+                "happiness": -25,
+                "energy": 300,
+                "health": 500,
+                "age": 0,
+                "status": "alive",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    pet = load_state(path)
+
+    assert 0 <= pet.hunger <= 100
+    assert 0 <= pet.happiness <= 100
+    assert 0 <= pet.energy <= 100
+    assert 0 <= pet.health <= 100
