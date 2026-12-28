@@ -100,3 +100,14 @@ def test_corrupted_state_json_starts_new_pet_edge(tmp_path):
     run(stdin=stdin, stdout=stdout, state_path=path)
 
     assert "Имя: Питомец" in stdout.getvalue()
+
+
+def test_cli_does_not_crash_on_save_error_fr_1_3(tmp_path):
+    """FR-1.3 (AGENTS п. 3.4): при ошибке записи state.json игра не падает и корректно завершается."""
+    path = tmp_path / "missing_dir" / "state.json"
+    stdin = StringIO("feed\nquit\n")
+    stdout = StringIO()
+
+    run(stdin=stdin, stdout=stdout, state_path=path)
+
+    assert "До свидания" in stdout.getvalue()
