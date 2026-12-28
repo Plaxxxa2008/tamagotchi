@@ -100,6 +100,13 @@ def sleep(pet: Pet) -> Pet:
     )
 
 
+def rename_pet(pet: Pet, new_name: str) -> Pet:
+    """Переименовать живого питомца (FR-2)."""
+    if pet.status != STATUS_ALIVE:
+        return pet
+    return replace(pet, name=new_name.strip())
+
+
 def tick(pet: Pet) -> Pet:
     """Продвинуть время на один тик (FR-3.1–FR-3.5)."""
     if pet.status != STATUS_ALIVE:

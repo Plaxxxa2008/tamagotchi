@@ -2,7 +2,7 @@
 
 from dataclasses import replace
 
-from tamagotchi.model import create_pet, feed, play, sleep, tick
+from tamagotchi.model import create_pet, feed, play, rename_pet, sleep, tick
 
 
 def test_create_pet_defaults_fr_1_2():
@@ -126,3 +126,15 @@ def test_dead_pet_actions_do_not_change_state_fr_3_5():
     assert play(pet) == pet
     assert sleep(pet) == pet
     assert tick(pet) == pet
+    assert rename_pet(pet, "Новый") == pet
+
+
+def test_rename_pet_fr_2():
+    """FR-2: rename_pet меняет имя питомца, не меняя остальные поля."""
+    pet = create_pet()
+
+    updated = rename_pet(pet, "Рекс")
+
+    assert updated.name == "Рекс"
+    assert updated.hunger == pet.hunger
+    assert updated.age == pet.age

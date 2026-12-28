@@ -32,3 +32,15 @@ def test_save_and_load_roundtrip_fr_1_3(tmp_path):
     loaded = load_state(path)
 
     assert loaded == original
+
+
+def test_load_invalid_schema_creates_new_pet_fr_1_4(tmp_path):
+    """FR-1.4: JSON без обязательных полей питомца заменяется новым питомцем."""
+    path = tmp_path / "state.json"
+    path.write_text("[1, 2, 3]", encoding="utf-8")
+    pet = load_state(path)
+    assert pet == create_pet()
+
+    path.write_text('{"name": "Кот"}', encoding="utf-8")
+    pet = load_state(path)
+    assert pet == create_pet()
