@@ -120,6 +120,16 @@ def test_play_with_zero_energy_edge_case():
     assert result.pet.happiness <= 100
 
 
+def test_feed_at_full_hunger_command_then_tick_fr_3_1_clarification():
+    """SPEC FR-3.1 (уточнение) и раздел 7: feed при hunger=100 — сначала 100, затем тик даёт 95."""
+    pet = replace(create_pet(), hunger=100)
+
+    result = execute_command(pet, "feed")
+
+    assert result.pet.hunger == 95
+    assert result.pet.age == 1
+
+
 def test_dead_pet_status_shows_death_message_fr_4_3():
     """FR-4.3: при статусе dead выводится сообщение о смерти питомца."""
     pet = replace(create_pet(), health=0, status="dead")
