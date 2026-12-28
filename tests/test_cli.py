@@ -69,6 +69,27 @@ def test_python_m_tamagotchi_runs_fr_1_1(tmp_path):
     assert saved["name"] == "Барсик"
 
 
+def test_executable_tamagotchi_py_runs_fr_1_1(tmp_path):
+    """FR-1.1: программа запускается исполняемым скриптом ./tamagotchi.py."""
+    project_root = Path(__file__).resolve().parents[1]
+    script = project_root / "tamagotchi.py"
+
+    assert script.is_file(), "Скрипт tamagotchi.py должен существовать в корне проекта"
+
+    completed = subprocess.run(
+        [str(script)],
+        cwd=tmp_path,
+        input="rename Барсик\nquit\n",
+        text=True,
+        capture_output=True,
+        timeout=10,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    saved = json.loads((tmp_path / "state.json").read_text(encoding="utf-8"))
+    assert saved["name"] == "Барсик"
+
+
 def test_corrupted_state_json_starts_new_pet_edge(tmp_path):
     """SPEC раздел 7: повреждённый state.json приводит к созданию нового питомца."""
     path = tmp_path / "state.json"
